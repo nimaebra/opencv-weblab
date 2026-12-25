@@ -1,142 +1,191 @@
 # OpenCV WebLab
 
 [![CI and Deploy](https://github.com/nimaebra/opencv-weblab/actions/workflows/ci.yml/badge.svg)](https://github.com/nimaebra/opencv-weblab/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/nimaebra/opencv-weblab?label=Release&color=1d5fd6)](https://github.com/nimaebra/opencv-weblab/releases)
+[![Live Demo](https://img.shields.io/badge/Demo-GitHub%20Pages-1d5fd6)](https://nimaebra.github.io/opencv-weblab/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.13.0%20WASM-16a34a)](https://docs.opencv.org/4.13.0/d5/d10/tutorial_js_root.html)
+[![React](https://img.shields.io/badge/React-19-087ea4)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06b6d4)](https://tailwindcss.com)
+[![shadcn/ui](https://img.shields.io/badge/UI-shadcn%2Fui-161b26)](https://ui.shadcn.com)
+[![Node.js](https://img.shields.io/badge/Node.js-24-339933)](.nvmrc)
 
-**A visual playground for learning image processing with OpenCV.** Connect image operations, adjust their parameters, and see what happens at every step. No account, API, database or image upload is required: processing runs in a WebAssembly worker on your device.
+**A visual playground for learning image processing with OpenCV.**  
+Connect operations, tune parameters, compare pixels, and export Python — **100% locally** in WebAssembly.
 
-**[Open OpenCV WebLab](https://nimaebra.github.io/opencv-weblab/)** · [Report a bug](https://github.com/nimaebra/opencv-weblab/issues/new/choose) · [Deployment guide](docs/deployment.md)
+**[Open Live App](https://nimaebra.github.io/opencv-weblab/)** · [Latest Release](https://github.com/nimaebra/opencv-weblab/releases/latest) · [Report a Bug](https://github.com/nimaebra/opencv-weblab/issues/new/choose) · [Deployment Guide](docs/deployment.md)
 
-![The OpenCV WebLab learning lab](docs/images/workspace.png)
+![OpenCV WebLab v0.3.0 workspace showing Optical Cobalt theme, Gaussian blur inspector, and pipeline graph](docs/images/workspace.png)
 
-## Start exploring
+---
 
-Requires **Node.js 24** and **pnpm 11.28.9** (see `.nvmrc` and `package.json`).
+## Highlights
+
+- **52 OpenCV Tools** — Color, Smoothing, Thresholding, Edges, Morphology, Geometry, Combining, Analysis, and Restoration.
+- **19 Guided Experiments** — Optional _Predict → Try → Compare → Reflect_ lessons with 10 built-in offline sample fixtures.
+- **100% Local & Private** — Runs in a WebAssembly worker; no accounts, APIs, uploads, or analytics.
+- **Live Comparison** — Split/wipe view, stable **A / B** node pins, synchronized pan/zoom, histograms, and pixel inspector.
+- **One-Click Exports** — Full-resolution **PNG**, reproducible **Python / OpenCV**, **Pipeline JSON**, and image-inclusive **Portable Backups**.
+- **Offline PWA** — Reopens offline after first visit with safe update prompts.
+- **Optical Cobalt UI** — Neutral darkroom stage (`#181B20`), reusable `shadcn/ui` + Tailwind CSS v4 components, and WCAG 2.1 AA contrast.
+
+---
+
+## Quick Start
+
+Requires **Node.js 24** and **pnpm 11.28.9** (see `.nvmrc`).
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:5173](http://localhost:5173). The repository includes OpenCV 4.13.0, two general sample images and ten synthetic learning images; no runtime CDN is needed. Select a node to change its parameters. Click a tool to append it to the selected node, or drag it onto the graph to place it independently. Drop a single-input tool onto a connection to insert it.
+Open [http://localhost:5173](http://localhost:5173). OpenCV `4.13.0` and all sample images are bundled — no CDN required.
 
-OpenCV WebLab is for students, curious developers and people learning image processing. Its roadmap prioritizes clear explanations and reproducible experiments. It is an educational tool, with no industrial suitability or operational guarantees. The Apache-2.0 license permits commercial and industrial use.
+---
 
-## Learn by experimenting
+## Core Features
 
-The library contains **52 processing tools** plus image sources. It covers color, smoothing, thresholding, edges, morphology, geometry, blending, object analysis, restoration and frequency analysis. The Inspector explains inputs, outputs, parameters and a suggested experiment, with a Python expression and a link to the OpenCV documentation.
+### Pipeline Graph & Inspector
 
-Nineteen examples include objectives, hints and optional Predict → Try → Compare → Reflect activities. Prediction notes, reflections and learner-confirmed progress save per project in this browser, independently of its name. They are not grades and are not included in portable backups.
+- **Click** a tool to append after the selected node, **drag** onto the canvas, or **drop onto a connection** to insert.
+- Use **`⌘/Ctrl + K`** to quick-add any of the 52 operations, switch examples, or run workspace actions.
+- Every node shows live dimensions, color mode, and **`A` / `B`** comparison pin badges.
+- The **Inspector** explains inputs, outputs, parameter ranges, and OpenCV docs, with **one-click Copy Python**.
 
-| Experiment                  | What to look for                                            |
-| --------------------------- | ----------------------------------------------------------- |
-| Finding a patch in an image | Cropping a template and locating it in a larger image       |
-| Contrast close to home      | Local CLAHE versus global histogram equalization            |
-| Bright and dark details     | Top-hat and Black-hat at different neighborhood sizes       |
-| Straightening a skewed grid | Cropping versus perspective correction                      |
-| Finding image geometry      | Hough line/circle detection and Shi–Tomasi corners          |
-| Inside an object            | Distance metrics and false-color visualization              |
-| Finding the edges           | Smoothing and Canny thresholds                              |
-| Shapes from light           | Thresholding and closing small gaps                         |
-| Two ways to see             | Gaussian versus median smoothing                            |
-| Finding a color             | HSV ranges and color isolation                              |
-| Reading the histogram       | Equalization versus normalization                           |
-| What sharpening changes     | A difference image revealing affected pixels                |
-| A noisy neighborhood        | Median versus Gaussian blur on isolated noise               |
-| Light is not even           | Global versus adaptive thresholds under uneven illumination |
-| Closing the gaps            | Kernel shape and size on thin splits and small holes        |
-| A narrow range of light     | Contrast transformations on a controlled ramp               |
-| When pixels belong together | Four versus eight connectivity and object counts            |
-| Two meanings of area        | Pixel counts versus outer contour area and perimeter        |
-| Keep the useful objects     | Area filtering followed by masking original pixels          |
+### Explain a Pixel & 3-Value Comparison
 
-Thirteen examples use ten original, deterministic grayscale fixtures generated by `scripts/generate-learning-images.py`. They require no downloads or model weights and are included in the offline app. The [learner-session guide](docs/learning-validation.md) describes how to check whether these activities help students explain an image change.
+- **Explain a pixel** — Inspect the neighborhood, kernel weights, contributions, and clipping for grayscale _Box blur_, _Gaussian blur_, and _Sharpen_ (up to 7×7, `BORDER_REFLECT_101`).
+- **Compare three values** — Preview three parameter settings side by side without modifying your graph, then apply one in a single undoable step.
 
-**Connected components** counts nonzero grayscale regions and colors their labels. **Contour analysis** draws external boundaries and measures their geometry. Open **Measurements** below output B to inspect counts, area, centroids and bounding boxes; focus an ID to highlight its bounds. Preview values describe displayed pixels and may miss or merge small objects. Choose **Measure full resolution / CSV** to recompute that step from originals, inspect the matching image and download precise CSV values.
+### Object Analysis & Measurements
 
-**Filter objects by area** keeps complete regions within inclusive bounds expressed in full-resolution input pixels squared. **Apply mask** copies grayscale or RGBA image A wherever grayscale mask B is nonzero, clearing other pixels to black or transparency. Image and mask dimensions must match. See the [object-analysis guide](docs/object-analysis.md) for definitions, limits and Python reproduction.
+- **Connected components** & **Contour analysis** with preview tables, bounding-box highlighting, and **Measure full resolution / CSV**.
+- **Filter objects by area** and **Apply mask** for complete _segment → filter → measure → isolate_ workflows.
+- See the [object-analysis guide](docs/object-analysis.md) for definitions and Python parity details.
 
-**New image tools:** CLAHE improves local grayscale contrast; its tile controls count regions, not pixels. Top-hat and Black-hat reveal small bright and dark features. Crop and Perspective correction use numeric Inspector coordinates as percentages of the incoming image; perspective output dimensions are full-resolution pixels. Crop boundaries round outward. Perspective corners must form a convex quadrilateral ordered top-left, top-right, bottom-right, bottom-left.
+### 19 Guided Experiments
 
-**Template matching** marks the best location for a grayscale patch at its current scale and orientation. **Flood selection** turns a grayscale region into a binary mask using a seed and intensity tolerance. **Inpaint** uses a same-size mask to repair marked pixels while preserving source alpha. **Pad image** adds a black, replicated, or reflected border. **Fourier spectrum** shows relative spatial frequency magnitude in a centered grayscale view.
+<details>
+<summary><strong>View all 19 built-in experiments</strong></summary>
 
-**Hough line segments**, **Hough circles** and **Shi–Tomasi corners** draw green annotations on opaque RGBA copies of their grayscale input. Lines typically follow Canny; circles take grayscale intensities and run Canny internally. Empty detections retain the input appearance. Spatial settings scale in approximate previews; full-resolution detection may differ. Detection tables and CSV are not included. **Distance transform** visualizes normalized distance from nonzero foreground to zero background; it requires a zero background pixel. **Color map** applies Viridis, Cividis or Turbo to grayscale values. These visualizations do not expose raw distances or add measurement information. All new tools have Python exports and remain available offline.
+| Experiment                  | Focus                                                    |
+| --------------------------- | -------------------------------------------------------- |
+| Finding a patch in an image | Cropping a template and locating it in a larger image    |
+| Contrast close to home      | Local CLAHE vs. global histogram equalization            |
+| Bright and dark details     | Top-hat and Black-hat across neighborhood sizes          |
+| Straightening a skewed grid | Cropping vs. perspective correction                      |
+| Finding image geometry      | Hough lines/circles and Shi–Tomasi corners               |
+| Inside an object            | Distance transform and false-color mapping               |
+| Finding the edges           | Smoothing and Canny thresholds                           |
+| Shapes from light           | Thresholding and closing small gaps                      |
+| Two ways to see             | Gaussian vs. median smoothing                            |
+| Finding a color             | HSV ranges and color isolation                           |
+| Reading the histogram       | Equalization vs. normalization                           |
+| What sharpening changes     | Difference image revealing affected pixels               |
+| A noisy neighborhood        | Median vs. Gaussian blur on isolated noise               |
+| Light is not even           | Global vs. adaptive thresholds under uneven illumination |
+| Closing the gaps            | Kernel shape and size on thin splits and holes           |
+| A narrow range of light     | Contrast transformations on a controlled ramp            |
+| When pixels belong together | 4- vs. 8-connectivity and object counts                  |
+| Two meanings of area        | Pixel counts vs. outer contour area and perimeter        |
+| Keep the useful objects     | Area filtering followed by masking original pixels       |
 
-Choose **Explain a pixel**, then point at output B or use its arrow keys. For grayscale Box blur, Gaussian blur and Sharpen, the lab shows the input neighborhood, kernel weights, contributions, clipping and the actual OpenCV output. **Show this input in A** links the neighborhood outline to the source of that operation. The first release supports preview kernels up to 7×7; other filters remain fully usable without a pixel calculation. Gaussian explanations model the pinned runtime’s symmetric 8-bit fixed-point weights; displayed decimal weights are rounded. Border samples use `BORDER_REFLECT_101`.
+Progress saves locally in your browser. See the [learner-session guide](docs/learning-validation.md).
 
-Select a single-input numeric filter and choose **Compare three values** in the Inspector. Generate three operation previews from the same input, then apply a value as one undoable edit. Generating comparisons does not add graph nodes or change parameters. Comparisons are approximate, cap the input at a 1,024-pixel longest edge, and scale spatial parameters. Editing the graph or closing the panel cancels pending work and releases temporary frames. Resize, Crop, Perspective correction and multi-input operations are excluded from this initial comparison tool.
+</details>
 
-The viewer supports synchronized pan/zoom, side-by-side and wipe comparison, stable A/B pins, transparency, nearest-neighbor display, output-B pixel inspection and histograms. **Fit** scales to the panel; **100%** means one preview pixel per CSS pixel. Auto preview is approximate and caps the longest source edge at 1,024 pixels. Full-resolution preview and PNG export use original-resolution parameters. Histogram and pixel readouts describe displayed preview pixels, including browser color/alpha normalization.
+### Mobile Layout
 
-## Keep your experiments
+<details>
+<summary><strong>Preview narrow/mobile layout</strong></summary>
 
-Projects and originals autosave to **IndexedDB in this browser and origin**. The save indicator distinguishes saved work from a temporary session or failed save. Browser data can be cleared or evicted, so download backups of work you want to keep.
+<p align="center">
+  <img src="docs/images/mobile.png" alt="OpenCV WebLab mobile layout" width="320" />
+</p>
 
-- **Portable backup (`.opencv-weblab.zip`)** includes the pipeline and original images. Importing creates an independent experiment with fresh project and asset identifiers.
-- **Pipeline JSON** stores the graph and logical source references. Reconnect missing images after importing it elsewhere. Existing schema-version-1 JSON remains supported.
-- **Python / OpenCV** exports a complete script with input filenames, helpers and explicit color conversions. Install the dependencies listed in its header and place the original images beside the script.
-- **PNG** exports output B at original resolution.
+</details>
 
-Projects can be searched, renamed, duplicated and deleted in Projects. Image replacement never changes the original bytes used by another experiment. No images or projects are sent to a server. There is no analytics or telemetry in the app.
+---
 
-## Offline and static hosting
+## Exports & Storage
 
-The public app is hosted on **[GitHub Pages](https://nimaebra.github.io/opencv-weblab/)**. Pushing to `main` or publishing a GitHub release automatically runs formatting, lint, TypeScript, unit/WASM tests, Python parity and Chromium/Firefox/WebKit browser tests, then builds and deploys the site. Pull requests run validation. Published releases also receive a downloadable static-site archive and checksum. Hosting requires no secrets or paid services; see the [deployment guide](docs/deployment.md) for release, rollback and fork instructions.
+All experiments autosave locally in **IndexedDB** (with clear _Saved / Temporary / Failed_ status indicators).
+
+| Format                       | Includes                                               |
+| ---------------------------- | ------------------------------------------------------ |
+| **Portable backup** (`.zip`) | Full pipeline + original images (schema-v1 compatible) |
+| **Pipeline JSON** (`.json`)  | Graph structure & source references                    |
+| **Python / OpenCV** (`.py`)  | Standalone script with helpers & color conversions     |
+| **PNG** (`.png`)             | Full-resolution output **B**                           |
+
+---
+
+## Keyboard Shortcuts
+
+Press **`?`** inside the app anytime to view the full reference.
+
+| Action                    | Shortcut                                    |
+| ------------------------- | ------------------------------------------- |
+| Quick-add command palette | `⌘/Ctrl + K`                                |
+| Search tool library       | `/`                                         |
+| Undo / Redo               | `⌘/Ctrl + Z` / `⌘/Ctrl + Shift + Z`         |
+| Duplicate selected nodes  | `⌘/Ctrl + D` (graph focused)                |
+| Delete selection          | `Delete` / `Backspace`                      |
+| Viewer pan / zoom / fit   | Arrows / `+` `-` / `F` (fit) / `1` (`100%`) |
+| Shortcuts cheat sheet     | `?`                                         |
+| Close dialog / drawer     | `Esc`                                       |
+
+---
+
+## Development & Testing
+
+```sh
+pnpm dev                  # Start dev server (localhost:5173)
+pnpm check                # Lint, typecheck, unit/UI tests, production build
+pnpm format:check         # Verify Prettier + Tailwind class sorting
+pnpm audit                # Check dependency vulnerabilities (0 known)
+pnpm test:design          # Run Playwright axe-core WCAG 2.1 AA + visual snapshots
+pnpm test:e2e             # Run full Chromium / Firefox / WebKit E2E suite
+```
+
+- **Design System Showcase:** Open `/?design-system=1` to inspect tokens, live WCAG contrast ratios, component states, and worst-case data stress tests.
+- **Python Parity:** Install `tests/requirements.txt` in a Python venv and run `OPENCV_WEBLAB_PYTHON=/path/to/python pnpm test:parity`.
+- **Git Hooks (Husky):** `pre-commit` (`lint-staged`), `commit-msg` (`commitlint`), and `pre-push` (branch check + typecheck + tests).
+
+---
+
+## Self-Hosting
 
 ```sh
 pnpm build
 pnpm start
 ```
 
-Deploy **`apps/web/dist`** to a static host using HTTPS (localhost also works). Node is needed for development/building, not for the deployed app. Configure HTML/service-worker files to revalidate, and avoid rewriting missing `.js` files to HTML. No server endpoints or environment secrets are needed.
-
-For subdirectory hosting:
+Deploy **`apps/web/dist`** to any static HTTPS host (no backend or secrets needed).  
+For subpath hosting:
 
 ```sh
 OPENCV_WEBLAB_BASE_PATH=/opencv-weblab/ pnpm build
 ```
 
-After the first successful production visit, **Ready offline** confirms the app, fonts, samples and OpenCV runtime have been cached. It can then reopen without internet access while the browser retains that cache. Development mode does not install a service worker. An available update waits for **Save and update**; failed saves require a portable backup before reloading. Clearing site data removes both experiments and offline files.
+See [docs/deployment.md](docs/deployment.md) for GitHub Pages, releases, and rollback details.
 
-## Keyboard and graph controls
+---
 
-| Action                            | Control                                                               |
-| --------------------------------- | --------------------------------------------------------------------- |
-| Search tools                      | `/`                                                                   |
-| Undo / redo                       | Ctrl/Command-Z / Ctrl/Command-Shift-Z                                 |
-| Multi-select                      | Shift, Ctrl or Command while selecting nodes                          |
-| Duplicate selected nodes          | Ctrl/Command-D while the graph is focused, or the toolbar             |
-| Remove selection                  | Delete / Backspace, or the toolbar                                    |
-| Insert or disconnect a connection | **Edit a connection**, or Inspector input controls                    |
-| Pan image / zoom                  | Drag or pinch; wheel over a preview                                   |
-| Viewer shortcuts                  | Focus a preview: arrows pan, `+`/`-` zoom, `F` fits, `1` selects 100% |
-| Inspect pixel                     | Choose **Inspect B**, then point at B or use its arrow keys           |
-| Exit expanded viewer              | Escape                                                                |
+## Limits & Scope
 
-Auto arrange lays out the graph from left to right. Gestures and batch edits undo as a single action. The Inspector provides keyboard alternatives to connecting ports, insertion and deletion. Smaller screens expose Tools, Workspace and Inspector through panel navigation.
+- **Inputs:** PNG, JPEG, still WebP — max `20 MiB`, `16 MP`, `16,384 px` per edge.
+- **Project size:** Max `100` nodes, `250` connections, `20` sources.
+- **Memory caps:** `128 MiB` intermediate cache, `256 MiB` working matrices, `60s` watchdog.
+- **Browsers:** Current Chromium, Firefox, or Safari with WebAssembly, Workers, `OffscreenCanvas`, and `ImageBitmap`.
+- **Out of scope:** Camera/video, accounts, collaboration, and industrial guarantees.
 
-## Contribute
+---
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [ARCHITECTURE.md](ARCHITECTURE.md), [ROADMAP.md](ROADMAP.md) and the [release validation](docs/validation.md). Bug reports should include reproduction steps and browser details; use sample images whenever possible. Never attach private images without checking their contents.
+## Documentation & License
 
-```sh
-pnpm check                    # lint, typecheck, unit/WASM tests, production build
-pnpm format:check
-pnpm exec playwright install chromium firefox webkit
-pnpm test:e2e
-python3 -m venv /tmp/opencv-weblab-python
-/tmp/opencv-weblab-python/bin/pip install -r tests/requirements.txt
-OPENCV_WEBLAB_PYTHON=/tmp/opencv-weblab-python/bin/python pnpm test:parity
-```
-
-## Limits and compatibility
-
-PNG, JPEG and still WebP inputs: at most 20 MiB, 16 megapixels and 16,384 pixels per edge. Projects support 100 nodes, 250 connections and 20 sources. Portable backups enforce those limits before importing images. Use current Chromium, Firefox or Safari with WebAssembly, workers, OffscreenCanvas and ImageBitmap support.
-
-The intermediate-matrix cache is bounded at 128 MiB and graph working matrices at 256 MiB. Display bitmaps, a bounded output-B analysis buffer, image decoding and the WASM heap add overhead. Large images and many branches may exceed device memory. Cancellation occurs between OpenCV calls; a 60-second watchdog offers an engine restart. Original image decoding, ICC profiles, EXIF orientation and native Python rounding can differ. Use normalized PNG fixtures for exact comparisons.
-
-Camera/video, AI, collaboration and industrial integrations are outside this release.
-
-## License and attribution
-
-[Apache-2.0](LICENSE). See [NOTICE](NOTICE) for OpenCV, samples and font attribution. Production builds include dependency licenses. `pnpm runtime:fetch` verifies or restores the pinned runtime using its recorded checksum; it does not silently upgrade OpenCV.
+- [CONTRIBUTING.md](CONTRIBUTING.md) · [DESIGN.md](DESIGN.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md)
+- [docs/object-analysis.md](docs/object-analysis.md) · [docs/learning-validation.md](docs/learning-validation.md) · [docs/validation.md](docs/validation.md) · [docs/deployment.md](docs/deployment.md)
+- Licensed under **[Apache-2.0](LICENSE)**. See [NOTICE](NOTICE) for OpenCV, sample, and font attributions.
