@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Upload, FlaskConical, Trash2, Copy, Pencil, Download } from 'lucide-react';
 import { Button, Modal, TextInput } from '@opencv-weblab/ui';
 import { emptyDocument } from '@opencv-weblab/pipeline';
@@ -23,6 +23,10 @@ export function ProjectsDialog({ controller }: { controller: WorkspaceController
     [renaming, setRenaming] = useState<string | null>(null),
     [name, setName] = useState('');
   const searchInput = useRef<HTMLInputElement>(null);
+  const renameInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (renaming) renameInput.current?.focus();
+  }, [renaming]);
   const query = search.trim().toLowerCase();
   const matchingProjects = localProjects.filter((p) => p.name.toLowerCase().includes(query));
   const run = (action: Promise<unknown>) =>
@@ -80,11 +84,11 @@ export function ProjectsDialog({ controller }: { controller: WorkspaceController
                 }}
               >
                 <TextInput
+                  ref={renameInput}
                   aria-label="New experiment name"
                   maxLength={100}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  autoFocus
                 />
                 <Button type="submit">Save name</Button>
                 <Button type="button" onClick={() => setRenaming(null)}>

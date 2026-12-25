@@ -1,6 +1,6 @@
 import type { WorkspaceController } from './useWorkspaceController';
 export function AssetInputs({ controller }: { controller: WorkspaceController }) {
-  const { reconnectNode, addImages, importJson } = controller;
+  const { reconnectImages, addImages, importJson } = controller;
 
   return (
     <>
@@ -10,8 +10,7 @@ export function AssetInputs({ controller }: { controller: WorkspaceController })
         accept="image/png,image/jpeg,image/webp"
         hidden
         onChange={(e) => {
-          void addImages(e.target.files, reconnectNode.current);
-          reconnectNode.current = null;
+          void reconnectImages(e.target.files);
           e.target.value = '';
         }}
       />

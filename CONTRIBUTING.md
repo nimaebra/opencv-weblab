@@ -6,7 +6,13 @@ OpenCV WebLab helps people understand OpenCV through visible, reproducible exper
 
 Use Node.js 24 and pnpm 11.28.9. Run `pnpm install --frozen-lockfile`, then `pnpm dev`. Open http://localhost:5173. The bundled OpenCV runtime avoids a separate download. Do not commit `node_modules`, build output, local data, generated test reports or secrets.
 
-Before submitting changes, run `pnpm format:check` and `pnpm check`. Run relevant Playwright scenarios for UI, worker, persistence or offline behavior; install browsers with `pnpm exec playwright install chromium firefox webkit`. Python parity uses a separate environment: install `tests/requirements.txt`, then run `OPENCV_WEBLAB_PYTHON=/path/to/python pnpm test:parity`.
+Before submitting changes, run `pnpm format:check`, `pnpm audit`, and `pnpm check`. Local Git hooks managed by Husky run automatically:
+
+- **`pre-commit`**: runs `lint-staged` (ESLint auto-fix + Prettier) on staged files.
+- **`commit-msg`**: validates [Conventional Commits](https://www.conventionalcommits.org/) via `commitlint` (for example `feat(ui): add command palette`, `fix(web): preserve focus on drawer close`). Recommended scopes: `web`, `ui`, `engine`, `pipeline`, `dx`, `deps`, `design`, `a11y`, `docs`, `ci`, `tests`.
+- **`pre-push`**: verifies branch naming (`feat/*`, `fix/*`, `chore/*`, `docs/*`, `refactor/*`, `perf/*`, `test/*`, `design/*`, `ci/*`, `release/*`) and blocks direct pushes to `main`, then runs `pnpm typecheck && pnpm test`.
+
+Run relevant Playwright scenarios for UI, worker, persistence or offline behavior; install browsers with `pnpm exec playwright install chromium firefox webkit`. Python parity uses a separate environment: install `tests/requirements.txt`, then run `OPENCV_WEBLAB_PYTHON=/path/to/python pnpm test:parity`.
 
 Production/offline tests build the app and serve it on a separate local port. Service workers are disabled in development, so use a production preview to reproduce caching issues.
 

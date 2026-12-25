@@ -7,3 +7,14 @@ updates:
     groups:
       github-actions:
         patterns: ['*']
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      runtime-dependencies:
+        dependency-type: production
+        update-types: ['minor', 'patch']
+      dev-dependencies:
+        dependency-type: development
+        update-types: ['minor', 'patch']

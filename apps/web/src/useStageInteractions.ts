@@ -1,6 +1,6 @@
 import { useEffect, useRef, type Dispatch, type SetStateAction, type HTMLAttributes } from 'react';
 import type { NodeResult } from '@opencv-weblab/engine';
-import { samplePixel, clearPixel, useRuntime } from './runtime';
+import { samplePixel, clearPixel, type useRuntime } from './runtime';
 import { origin, screenToPixel, zoomAtPoint, type View } from './viewGeometry';
 type Pixel = ReturnType<typeof useRuntime.getState>['pixel'];
 const directions: Record<string, [number, number]> = {

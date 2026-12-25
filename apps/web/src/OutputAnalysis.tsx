@@ -61,8 +61,8 @@ export function OutputAnalysis({
                     fill="none"
                     stroke={
                       mode === 'gray'
-                        ? '#809d75'
-                        : ['#ce7067', '#80a56c', '#719dc4', '#c5c5b7'][index]
+                        ? '#3b82f6'
+                        : ['#dc2626', '#16a34a', '#2563eb', '#94a3b8'][index]
                     }
                     strokeDasharray={index === 3 ? '3 2' : undefined}
                     strokeWidth="1"

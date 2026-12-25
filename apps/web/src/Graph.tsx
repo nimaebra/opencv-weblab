@@ -17,6 +17,7 @@ import {
   type EdgeChange,
 } from '@xyflow/react';
 import { Image, SlidersHorizontal, AlertCircle, EyeOff, Plus } from 'lucide-react';
+import { Badge } from '@opencv-weblab/ui';
 import { registry, connect, inputContract, type PipelineNode } from '@opencv-weblab/pipeline';
 import { useLab } from './store';
 import { useRuntime } from './runtime';
@@ -27,6 +28,8 @@ const OperationNode = memo(function OperationNode({ data, selected }: NodeProps<
   const def = registry[node.operation]!;
   const result = useRuntime((s) => s.nodes[node.id]);
   const error = useRuntime((s) => s.errors[node.id]);
+  const isA = useLab((s) => s.document.preview.a === node.id);
+  const isB = useLab((s) => s.document.preview.b === node.id);
   return (
     <div
       className={`operation-node ${selected ? 'selected' : ''} ${error ? 'has-error' : ''} ${!node.enabled ? 'bypassed' : ''}`}
@@ -34,6 +37,16 @@ const OperationNode = memo(function OperationNode({ data, selected }: NodeProps<
       <div className="node-heading">
         {node.operation === 'source' ? <Image size={14} /> : <SlidersHorizontal size={14} />}
         <strong>{node.label}</strong>
+        {isA && (
+          <Badge variant="pin-a" aria-label="Pinned to comparison A">
+            A
+          </Badge>
+        )}
+        {isB && (
+          <Badge variant="pin-b" aria-label="Pinned to comparison B">
+            B
+          </Badge>
+        )}
         {!node.enabled && <EyeOff size={13} />}
       </div>
       <div className="node-image">
@@ -60,11 +73,12 @@ const OperationNode = memo(function OperationNode({ data, selected }: NodeProps<
           type="target"
           position={Position.Left}
           id={port === 'A' ? '0' : '1'}
+          role="img"
           style={{ top: def.inputs === 2 ? `${port === 'A' ? 38 : 70}%` : '50%' }}
           aria-label={`Input ${port}: ${inputContract(def, port === 'A' ? 0 : 1).label}`}
         />
       ))}
-      <Handle type="source" position={Position.Right} id="output" aria-label="Output" />
+      <Handle type="source" position={Position.Right} id="output" role="img" aria-label="Output" />
       {def.inputs === 2 && (
         <>
           <span className="port-label port-a">
@@ -124,14 +138,20 @@ export function Graph() {
   );
   const edges = useMemo(
     () =>
-      doc.edges.map((e) => ({
-        ...e,
-        targetHandle: String(e.input),
-        sourceHandle: 'output',
-        type: 'smoothstep',
-        style: { stroke: '#90a39a', strokeWidth: 1.7 },
-      })),
-    [doc.edges],
+      doc.edges.map((e) => {
+        const active = selectedSet.has(e.source) || selectedSet.has(e.target);
+        return {
+          ...e,
+          targetHandle: String(e.input),
+          sourceHandle: 'output',
+          type: 'smoothstep',
+          style: {
+            stroke: active ? '#1d5fd6' : '#8b9bb0',
+            strokeWidth: active ? 2.1 : 1.7,
+          },
+        };
+      }),
+    [doc.edges, selectedSet],
   );
   useEffect(() => {
     const changed =
@@ -305,7 +325,7 @@ export function Graph() {
           deleteKeyCode={['Backspace', 'Delete']}
           proOptions={{ hideAttribution: false }}
         >
-          <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#cdd4cc" />
+          <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#cbd5e1" />
           <Controls showInteractive={false} />
           {doc.nodes.length === 0 && (
             <div className="graph-empty">

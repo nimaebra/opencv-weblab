@@ -6,10 +6,12 @@ import { useLab } from './store';
 import { addColorChart } from './samples';
 export const Library = memo(function Library({ onClose }: { onClose: () => void }) {
   const [search, setSearch] = useState('');
+  const [activeCategory, setActiveCategory] = useState<string>('All');
   const query = search.trim().toLowerCase();
   const matches = operations.filter(
     (o) =>
       o.id !== 'source' &&
+      (activeCategory === 'All' || o.category === activeCategory) &&
       `${o.label} ${o.fn} ${o.category} ${o.description}`.toLowerCase().includes(query),
   );
   const add = useLab((s) => s.add);
@@ -71,6 +73,27 @@ export const Library = memo(function Library({ onClose }: { onClose: () => void 
       <p className="sr-only" role="status">
         {query ? `${matches.length} matching tools` : ''}
       </p>
+      <div
+        className="flex flex-wrap gap-1 border-b border-[var(--line)] px-3 py-2"
+        role="group"
+        aria-label="Filter tools by category"
+      >
+        {['All', ...categories].map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            aria-pressed={activeCategory === cat}
+            onClick={() => setActiveCategory(cat)}
+            className={`rounded-[4px] px-1.5 py-0.5 text-[10px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--focus)] ${
+              activeCategory === cat
+                ? 'bg-[var(--primary)] text-white'
+                : 'bg-[var(--secondary)] text-[var(--muted-foreground)] hover:bg-[var(--control-hover)] hover:text-[var(--foreground)]'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
       <div id="tool-results" className="tool-scroll">
         {categories.map((category) => {
           const items = matches.filter((o) => o.category === category);

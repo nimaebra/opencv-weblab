@@ -365,6 +365,11 @@ export function useWorkspaceController() {
     setLocalProjects,
     workspace,
     reconnectNode,
+    reconnectImages: (files: FileList | null) => {
+      const target = reconnectNode.current;
+      reconnectNode.current = null;
+      return addImages(files, target);
+    },
     chooseDocument,
     openProjects,
     removeProject,

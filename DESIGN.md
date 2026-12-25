@@ -1,41 +1,50 @@
 ---
 name: OpenCV WebLab
-description: A calm contact-sheet workbench for learning image processing.
+description: A calm optical-lab contact-sheet workbench for learning image processing.
 colors:
-  accent: '#3f694c'
-  accent-hover: '#31573d'
-  subtle: '#edf1e9'
-  focus: '#4d7654'
-  danger: '#a23c32'
-  app-background: '#f4f5f1'
-  surface: '#f9faf6'
-  paper: '#fff'
-  text: '#28382d'
-  muted: '#5e6c57'
-  line: '#e0e5dc'
-  control-border: '#85947d'
-  control-hover: '#e9ede4'
-  danger-surface: '#f4ebe5'
-  panel-scrim: '#17251466'
-  canvas: '#f1f3ed'
-  viewer: '#242a26'
-  viewer-heading: '#bfc8bc'
-  viewer-measurement: '#99a590'
-  node-border: '#cdd7c6'
-  node-selected: '#6a8c59'
-  graph-connection: '#90a39a'
-  smoothing-surface: '#e5e9ef'
-  smoothing-text: '#4f627c'
-  thresholding-surface: '#f2eada'
-  thresholding-text: '#796134'
-  edges-surface: '#e8e5ef'
-  edges-text: '#6e5d84'
-  morphology-surface: '#f1e5df'
-  morphology-text: '#805944'
-  geometry-surface: '#dfece9'
-  geometry-text: '#41675c'
-  combining-surface: '#ece5e9'
-  combining-text: '#79566c'
+  accent: '#1d5fd6'
+  accent-hover: '#164bb0'
+  subtle: '#ebf2fe'
+  focus: '#2563eb'
+  danger: '#c83232'
+  app-background: '#f6f7f9'
+  surface: '#fbfdff'
+  paper: '#ffffff'
+  text: '#161b26'
+  muted: '#525e73'
+  line: '#e2e6ed'
+  control-border: '#7c8b9e'
+  control-hover: '#eef2f7'
+  danger-surface: '#fdf2f2'
+  panel-scrim: 'rgba(15, 23, 42, 0.45)'
+  canvas: '#f0f2f6'
+  viewer: '#181b20'
+  viewer-heading: '#cbd5e1'
+  viewer-measurement: '#94a3b8'
+  node-border: '#cbd5e1'
+  node-selected: '#1d5fd6'
+  graph-connection: '#8b9bb0'
+  channel-r: '#dc2626'
+  channel-g: '#16a34a'
+  channel-b: '#2563eb'
+  color-surface: '#ebf2fe'
+  color-text: '#1d4ed8'
+  smoothing-surface: '#e8f1f8'
+  smoothing-text: '#0369a1'
+  thresholding-surface: '#fef3c7'
+  thresholding-text: '#92400e'
+  edges-surface: '#f3e8ff'
+  edges-text: '#6b21a8'
+  morphology-surface: '#ffedd5'
+  morphology-text: '#9a3412'
+  geometry-surface: '#ccfbf1'
+  geometry-text: '#0f766e'
+  combining-surface: '#fce7f3'
+  combining-text: '#9d174d'
+  analysis-surface: '#e0e7ff'
+  analysis-text: '#3730a3'
+  restoration-surface: '#ffe4e6'
+  restoration-text: '#9f1239'
 typography:
   brand:
     fontFamily: 'DM Sans Variable, DM Sans, sans-serif'
@@ -151,9 +160,11 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Calm Contact-Sheet Workbench"**
+**Creative North Star: "The Optical-Lab Contact-Sheet Workbench"**
 
-OpenCV WebLab uses warm paper chrome, botanical green controls, and deep gray image stages to make pixel changes easy to compare. The interface feels like a compact teaching lab: precise controls and measured outputs sit beside plain explanations.
+OpenCV WebLab uses pure neutral optical-paper chrome, OpenCV Cobalt Blue controls (`#1D5FD6`), and neutral darkroom image stages (`#181B20`) so pixel changes, hue shifts, and white-balance adjustments are evaluated without color cast. The interface feels like a crisp teaching lab: precise controls and measured outputs sit beside plain explanations, with OpenCV RGB channel colors (`#DC2626` / `#16A34A` / `#2563EB`) reserved for histograms, pixel readouts, and brand accents.
+
+Components are built as reusable **shadcn/ui + Tailwind CSS v4** primitives in `@opencv-weblab/ui`, backed by semantic tokens in `packages/ui/src/styles/tokens.css` and tested via the interactive showcase at `/?design-system=1`, `tests/design-tokens.test.ts`, `tests/ui-components.test.tsx`, and `tests/e2e/design.spec.ts`.
 
 The implemented world is dense, with quiet separators and small changes in surface tone. Images carry the visual weight. Interface typography remains restrained; code and measurements have a distinct monospaced voice. Motion is limited to short control feedback.
 

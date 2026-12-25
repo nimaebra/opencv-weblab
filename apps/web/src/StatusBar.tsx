@@ -1,5 +1,5 @@
 import { useOffline } from './offline';
-import { RefreshCw, X } from 'lucide-react';
+import { Keyboard, RefreshCw, X } from 'lucide-react';
 import { Button } from '@opencv-weblab/ui';
 import { useLab } from './store';
 import { useRuntime, restartRuntime } from './runtime';
@@ -24,7 +24,13 @@ const offlineLabels = {
   unavailable: 'Offline cache unavailable',
   development: 'Local development',
 };
-export function StatusBar({ controller }: { controller: WorkspaceController }) {
+export function StatusBar({
+  controller,
+  onOpenShortcuts,
+}: {
+  controller: WorkspaceController;
+  onOpenShortcuts?: () => void;
+}) {
   const { notice } = controller;
   const offline = useOffline((s) => s.status);
   const status = useRuntime((s) => s.status),
@@ -55,7 +61,18 @@ export function StatusBar({ controller }: { controller: WorkspaceController }) {
           )}
           <span className="local-processing">Processing on your device</span>
           <span className="offline-status">{offlineLabels[offline]}</span>
-          <span className="footer-version">v0.2</span>
+          {onOpenShortcuts && (
+            <button
+              type="button"
+              className="hidden items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)] hover:bg-[var(--control-hover)] hover:text-[var(--foreground)] sm:inline-flex"
+              aria-label="Keyboard shortcuts"
+              onClick={onOpenShortcuts}
+            >
+              <Keyboard size={11} aria-hidden="true" />
+              Shortcuts
+            </button>
+          )}
+          <span className="footer-version">v0.3</span>
         </div>
       </footer>
       {notice && (

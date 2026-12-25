@@ -1,9 +1,16 @@
+import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 export default defineConfig({
   base: process.env.OPENCV_WEBLAB_BASE_PATH || '/',
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@ui': fileURLToPath(new URL('../../packages/ui/src', import.meta.url)),
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -21,8 +28,8 @@ export default defineConfig({
         name: 'OpenCV WebLab',
         short_name: 'OpenCV WebLab',
         description: 'Build image pipelines and understand every step. Images stay on your device.',
-        theme_color: '#3f694c',
-        background_color: '#f4f5f1',
+        theme_color: '#1d5fd6',
+        background_color: '#f6f7f9',
         display: 'standalone',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },

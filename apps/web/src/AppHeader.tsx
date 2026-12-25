@@ -5,11 +5,19 @@ import {
   Redo2,
   Check,
   Pencil,
-  ImagePlus,
   FlaskConical,
   BookOpen,
+  Search,
 } from 'lucide-react';
-import { Button, Select, TextInput } from '@opencv-weblab/ui';
+import {
+  Button,
+  Kbd,
+  Select,
+  TextInput,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@opencv-weblab/ui';
 import { makeExample, lessons, type LessonKind } from '@opencv-weblab/pipeline';
 import { useLab } from './store';
 import type { WorkspaceController } from './useWorkspaceController';
@@ -48,7 +56,13 @@ function ProjectName({ name }: { name: string }) {
   );
 }
 
-export function AppHeader({ controller }: { controller: WorkspaceController }) {
+export function AppHeader({
+  controller,
+  onOpenCommand,
+}: {
+  controller: WorkspaceController;
+  onOpenCommand?: () => void;
+}) {
   const { doc, past, future, saveStatus, setDialog, chooseDocument, openProjects } = controller;
   const saveLabel = {
     saved: 'Saved on this device',
@@ -80,22 +94,43 @@ export function AppHeader({ controller }: { controller: WorkspaceController }) {
           </span>
         </div>
         <div className="history-actions">
-          <Button
-            aria-label="Undo"
-            title="Undo (⌘/Ctrl Z)"
-            disabled={!past}
-            icon={<Undo2 size={16} />}
-            onClick={() => useLab.getState().undo()}
-          />
-          <Button
-            aria-label="Redo"
-            title="Redo (⌘/Ctrl Shift Z)"
-            disabled={!future}
-            icon={<Redo2 size={16} />}
-            onClick={() => useLab.getState().redo()}
-          />
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="Undo"
+                disabled={!past}
+                icon={<Undo2 size={16} />}
+                onClick={() => useLab.getState().undo()}
+              />
+            </TooltipTrigger>
+            <TooltipContent>Undo (⌘/Ctrl Z)</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="Redo"
+                disabled={!future}
+                icon={<Redo2 size={16} />}
+                onClick={() => useLab.getState().redo()}
+              />
+            </TooltipTrigger>
+            <TooltipContent>Redo (⌘/Ctrl Shift Z)</TooltipContent>
+          </Tooltip>
         </div>
         <div className="header-actions">
+          {onOpenCommand && (
+            <Button
+              variant="outline"
+              size="sm"
+              aria-label="Open command palette"
+              className="hidden sm:inline-flex"
+              icon={<Search size={14} />}
+              onClick={onOpenCommand}
+            >
+              <span className="text-[var(--muted-foreground)]">Quick add</span>
+              <Kbd>⌘K</Kbd>
+            </Button>
+          )}
           <Button
             aria-label="Projects"
             icon={<FolderOpen size={16} />}
@@ -131,12 +166,6 @@ export function AppHeader({ controller }: { controller: WorkspaceController }) {
             }}
           />
         </div>
-        <Button
-          icon={<ImagePlus size={15} />}
-          onClick={() => document.getElementById('image-input')?.click()}
-        >
-          Add image
-        </Button>
       </div>
       <GuidedExperiment doc={doc} />
     </>

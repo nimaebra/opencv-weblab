@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import type { PipelineDocument } from '@opencv-weblab/pipeline';
-import { useRuntime } from './runtime';
+import type { useRuntime } from './runtime';
 import { useStudy, clearExplanation, requestExplanation } from './learningRuntime';
 type Runtime = ReturnType<typeof useRuntime.getState>;
 type Highlight = { x: number; y: number; radius: number };

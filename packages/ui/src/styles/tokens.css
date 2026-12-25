@@ -1,0 +1,137 @@
+/* OpenCV WebLab — Option A: Optical Cobalt & Neutral Lab */
+:root {
+  /* Core shadcn/ui semantic tokens (light optical chrome + dark-mode-ready mapping) */
+  --background: #f6f7f9;
+  --foreground: #161b26;
+  --card: #ffffff;
+  --card-foreground: #161b26;
+  --popover: #ffffff;
+  --popover-foreground: #161b26;
+  --primary: #1d5fd6;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f7;
+  --secondary-foreground: #161b26;
+  --muted-bg: #eef2f7;
+  --muted-foreground: #525e73;
+  --accent-bg: #ebf2fe;
+  --accent-foreground: #164bb0;
+  --destructive: #c83232;
+  --destructive-foreground: #ffffff;
+  --border: #e2e6ed;
+  --input: #7c8b9e;
+  --ring: #2563eb;
+
+  /* WebLab workbench tokens */
+  --surface: #fbfdff;
+  --paper: #ffffff;
+  --text: #161b26;
+  --muted: #525e73;
+  --line: #e2e6ed;
+  --accent: #1d5fd6;
+  --accent-hover: #164bb0;
+  --focus: #2563eb;
+  --danger: #c83232;
+  --danger-surface: #fdf2f2;
+  --warning: #92400e;
+  --warning-surface: #fef3c7;
+  --warning-border: #d97706;
+  --success: #15803d;
+  --success-surface: #dcfce7;
+  --control-border: #7c8b9e;
+  --control-hover: #eef2f7;
+  --panel-scrim: rgba(15, 23, 42, 0.45);
+  --subtle: #ebf2fe;
+  --canvas: #f0f2f6;
+  --node-border: #cbd5e1;
+  --node-selected: #1d5fd6;
+  --graph-connection: #8b9bb0;
+
+  /* Neutral darkroom image stage (prevents simultaneous-contrast color cast) */
+  --viewer: #181b20;
+  --viewer-surface: #22262e;
+  --viewer-heading: #cbd5e1;
+  --viewer-measurement: #94a3b8;
+  --viewer-checker-a: #2b303a;
+  --viewer-checker-b: #222730;
+  --viewer-highlight: #fbbf24;
+
+  /* OpenCV RGB channel semantic accents */
+  --channel-r: #dc2626;
+  --channel-g: #16a34a;
+  --channel-b: #2563eb;
+
+  /* Operation category chip pairs (all WCAG 2.1 AA >= 4.5:1) */
+  --cat-color-bg: #ebf2fe;
+  --cat-color-fg: #1d4ed8;
+  --cat-smoothing-bg: #e8f1f8;
+  --cat-smoothing-fg: #0369a1;
+  --cat-thresholding-bg: #fef3c7;
+  --cat-thresholding-fg: #92400e;
+  --cat-edges-bg: #f3e8ff;
+  --cat-edges-fg: #6b21a8;
+  --cat-morphology-bg: #ffedd5;
+  --cat-morphology-fg: #9a3412;
+  --cat-geometry-bg: #ccfbf1;
+  --cat-geometry-fg: #0f766e;
+  --cat-combining-bg: #fce7f3;
+  --cat-combining-fg: #9d174d;
+  --cat-analysis-bg: #e0e7ff;
+  --cat-analysis-fg: #3730a3;
+  --cat-restoration-bg: #ffe4e6;
+  --cat-restoration-fg: #9f1239;
+
+  /* Shared control geometry, elevation & motion */
+  --radius: 8px;
+  --control-radius: 6px;
+  --control-height: 32px;
+  --control-bg: var(--paper);
+  --control-selected: var(--subtle);
+  --menu-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-feedback: 150ms;
+  --motion-reveal: 200ms;
+  --motion-dialog: 300ms;
+  --icon-swap-ease: cubic-bezier(0.2, 0, 0, 1);
+  --shadow-border:
+    0 0 0 1px rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06),
+    0 2px 4px 0 rgba(15, 23, 42, 0.04);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--accent-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-bg);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent-bg);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-canvas: var(--canvas);
+  --color-viewer: var(--viewer);
+  --color-viewer-heading: var(--viewer-heading);
+  --color-viewer-measurement: var(--viewer-measurement);
+  --color-subtle: var(--subtle);
+  --color-channel-r: var(--channel-r);
+  --color-channel-g: var(--channel-g);
+  --color-channel-b: var(--channel-b);
+  --font-sans: 'DM Sans Variable', 'DM Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 14px;
+}

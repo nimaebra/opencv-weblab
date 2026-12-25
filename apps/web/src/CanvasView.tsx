@@ -45,9 +45,9 @@ export const CanvasView = memo(function CanvasView({
       if (checkerboard && !thumbnail) {
         const tile = new OffscreenCanvas(16, 16),
           pattern = tile.getContext('2d')!;
-        pattern.fillStyle = '#343c36';
+        pattern.fillStyle = '#2b303a';
         pattern.fillRect(0, 0, 16, 16);
-        pattern.fillStyle = '#29312b';
+        pattern.fillStyle = '#222730';
         pattern.fillRect(0, 0, 8, 8);
         pattern.fillRect(8, 8, 8, 8);
         ctx.fillStyle = ctx.createPattern(tile, 'repeat')!;
@@ -64,10 +64,10 @@ export const CanvasView = memo(function CanvasView({
       if (bounds) {
         const x = t.left + bounds.x * t.scale,
           y = t.top + bounds.y * t.scale;
-        ctx.strokeStyle = '#141e18';
+        ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 4;
         ctx.strokeRect(x, y, bounds.width * t.scale, bounds.height * t.scale);
-        ctx.strokeStyle = '#f3d584';
+        ctx.strokeStyle = '#fbbf24';
         ctx.lineWidth = 2;
         ctx.strokeRect(x, y, bounds.width * t.scale, bounds.height * t.scale);
       }
@@ -76,7 +76,7 @@ export const CanvasView = memo(function CanvasView({
           top = Math.max(0, highlight.y - highlight.radius);
         const right = Math.min(bitmap.width, highlight.x + highlight.radius + 1),
           bottom = Math.min(bitmap.height, highlight.y + highlight.radius + 1);
-        ctx.strokeStyle = '#f3d584';
+        ctx.strokeStyle = '#fbbf24';
         ctx.lineWidth = 2;
         ctx.strokeRect(
           t.left + left * t.scale,
@@ -84,7 +84,7 @@ export const CanvasView = memo(function CanvasView({
           (right - left) * t.scale,
           (bottom - top) * t.scale,
         );
-        ctx.strokeStyle = '#141e18';
+        ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 1;
         ctx.strokeRect(
           t.left + left * t.scale - 2,

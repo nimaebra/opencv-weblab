@@ -21,7 +21,15 @@ import {
   inputContract,
   inferModes,
 } from '@opencv-weblab/pipeline';
-import { Button, Select, Switch, TextInput } from '@opencv-weblab/ui';
+import {
+  Alert,
+  Badge,
+  Button,
+  Select,
+  Switch,
+  TextInput,
+  type BadgeProps,
+} from '@opencv-weblab/ui';
 import { useLab, insertGrayscale } from './store';
 import { useRuntime } from './runtime';
 export const Inspector = memo(function Inspector({
@@ -127,9 +135,12 @@ export const Inspector = memo(function Inspector({
         <div className="selected-operation">
           <div className="operation-title">
             <h3>{def.label}</h3>
-            <span className={`operation-category category-${def.category.toLowerCase()}`}>
+            <Badge
+              variant={`category-${def.category.toLowerCase()}` as BadgeProps['variant']}
+              className={`operation-category category-${def.category.toLowerCase()}`}
+            >
               {def.category}
-            </span>
+            </Badge>
           </div>
           <code>{def.fn}</code>
         </div>
@@ -154,18 +165,20 @@ export const Inspector = memo(function Inspector({
           </label>
         )}
         {error && (
-          <div className="inline-error" role="alert">
+          <Alert variant="warning" className="inline-error">
             <p>{error}</p>
             {grayscalePorts.map((port) => (
               <Button
                 key={port}
+                variant="outline"
+                size="sm"
                 onClick={() => insertGrayscale(node.id, port)}
                 icon={<Plus size={14} />}
               >
                 Insert Grayscale for {inputContract(def, port).label}
               </Button>
             ))}
-          </div>
+          </Alert>
         )}
         <OperationControls node={node} />
         <ComparisonButton node={node} onOpen={onCompare} />
@@ -200,6 +213,21 @@ export const Inspector = memo(function Inspector({
           </a>
           <details className="node-python">
             <summary>Python for this step</summary>
+            <div className="mt-2 flex items-center justify-end">
+              <Button
+                variant="outline"
+                size="xs"
+                icon={<Copy size={12} />}
+                onClick={() => {
+                  void navigator.clipboard
+                    ?.writeText(python)
+                    .then(() => useLab.getState().notify('Copied Python snippet'))
+                    .catch(() => useLab.getState().notify('Copy failed — select code manually'));
+                }}
+              >
+                Copy Python
+              </Button>
+            </div>
             <pre>
               <code>{python}</code>
             </pre>
